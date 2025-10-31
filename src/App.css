@@ -1,0 +1,204 @@
+.app-container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* === Layered backgrounds === */
+.bg-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  transition: background 1s ease, background-position 0.6s ease;
+}
+
+/* Default plain deck background (for home & no cards) */
+.deck-bg {
+  background: #e1e2db;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  transition: background 1s ease;
+}
+
+/* Enhanced gradient version only when user has deck */
+.deck-bg.deck-active {
+  background: linear-gradient(180deg, #dbdad4 0%, #8383835d 100%);
+}
+
+.deck-bg.deck-active::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(208, 60, 228, 0.342) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.deck-bg.deck-active::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('/assets/noise.jpg');
+  opacity: 0.08;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+
+
+/* === Battle mode animated gradient === */
+.battle-bg {
+  background: radial-gradient(circle at 50% 50%, #350e55, #0e010a 80%);
+  background-size: 200% 200%;
+  animation: battleGlow 12s ease-in-out infinite alternate;
+  filter: brightness(1.08);
+}
+
+@keyframes battleGlow {
+  0% {
+    background-position: 0% 50%;
+    background-color: #940788;
+  }
+  50% {
+    background-position: 100% 50%;
+    background-color: #27008a;
+  }
+  100% {
+    background-position: 0% 50%;
+    background-color: #1f41ff;
+  }
+}
+
+/* Floating texture overlay (energy field) */
+.battle-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: repeating-radial-gradient(
+    circle at center,
+    rgba(255, 255, 255, 0.05) 0px,
+    rgba(255, 255, 255, 0.03) 3px,
+    transparent 6px
+  );
+  mix-blend-mode: overlay;
+  animation: drift 25s linear infinite;
+  opacity: 0.4;
+}
+
+@keyframes drift {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  100% {
+    transform: translate(40px, 40px) rotate(360deg);
+  }
+}
+
+/* === Nebula overlay === */
+.battle-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 20% 80%, rgba(255, 0, 150, 0.15), transparent 70%),
+    radial-gradient(circle at 80% 30%, rgba(0, 120, 255, 0.15), transparent 70%);
+  background-size: 200% 200%;
+  animation: waveMotion 20s ease-in-out infinite alternate;
+  mix-blend-mode: screen;
+  z-index: 1;
+  pointer-events: none;
+}
+
+@keyframes waveMotion {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* === Sparkle texture === */
+.battle-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.15) 1px, transparent 1px),
+    radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 3px 3px, 5px 5px;
+  animation: sparkleShift 30s linear infinite;
+  opacity: 0.25;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+@keyframes sparkleShift {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(-50px, -50px);
+  }
+}
+
+/* === Battle mode text and UI === */
+.battle-mode * {
+  color: #f3eaff !important;
+  text-shadow: 0 0 10px rgba(190, 120, 255, 0.4);
+  transition: color 0.4s ease, text-shadow 0.4s ease;
+}
+
+.battle-mode button,
+.battle-mode h1,
+.battle-mode h2,
+.battle-mode h3 {
+  box-shadow: 0 0 12px rgba(150, 90, 255, 0.4);
+  border-color: rgba(180, 130, 255, 0.4);
+}
+
+/* === Custom animated crosshair cursor — only in battle mode === */
+body.battle-mode,
+body.battle-mode *,
+body.battle-mode .app-container,
+body.battle-mode .bg-layer,
+body.battle-mode .battle-bg,
+body.battle-mode .battle-overlay {
+  cursor: url("data:image/svg+xml;utf8,\
+  <svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'>\
+    <circle cx='12' cy='12' r='3' fill='rgba(200,150,255,0.9)'>\
+      <animate attributeName='r' values='3;4;3' dur='1.5s' repeatCount='indefinite' />\
+      <animate attributeName='fill' values='rgba(200,150,255,0.9);rgba(255,200,255,0.6);rgba(200,150,255,0.9)' dur='1.5s' repeatCount='indefinite' />\
+    </circle>\
+    <line x1='12' y1='0' x2='12' y2='5' stroke='rgba(200,150,255,0.9)' stroke-width='2'/>\
+    <line x1='12' y1='19' x2='12' y2='24' stroke='rgba(200,150,255,0.9)' stroke-width='2'/>\
+    <line x1='0' y1='12' x2='5' y2='12' stroke='rgba(200,150,255,0.9)' stroke-width='2'/>\
+    <line x1='19' y1='12' x2='24' y2='12' stroke='rgba(200,150,255,0.9)' stroke-width='2'/>\
+  </svg>") 12 12, crosshair !important;
+}
+
+/* Fade-in when entering battle mode */
+body.battle-mode {
+  animation: cursorFadeIn 0.6s ease forwards;
+}
+
+@keyframes cursorFadeIn {
+  0% {
+    opacity: 0.6;
+    filter: brightness(0.8);
+  }
+  100% {
+    opacity: 1;
+    filter: brightness(1);
+  }
+}
+
+/* === Foreground content layer === */
+.content {
+  position: relative;
+  z-index: 3;
+  transition: color 0.6s ease, text-shadow 0.6s ease;
+}

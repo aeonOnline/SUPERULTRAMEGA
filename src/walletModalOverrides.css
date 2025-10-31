@@ -1,0 +1,85 @@
+/* walletModalOverrides.css */
+
+/* Background and layout */
+.wallet-adapter-modal-wrapper {
+  background-color: rgba(163, 156, 156, 0.986) !important; /* semi-transparent backdrop */
+  backdrop-filter: blur(4px);
+}
+
+.wallet-adapter-modal {
+  background: #d7d8d3ab !important;
+  color: #000000 !important;
+  border-radius: 20px !important;
+  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.15);
+  border: 2px solid #000 !important;
+  padding: 20px 28px !important;
+}
+
+/* Modal title */
+.wallet-adapter-modal-title {
+  visibility: hidden !important;
+  position: relative;
+  /* display: none; */
+}
+
+/* Add your custom text */
+.wallet-adapter-modal-title::after {
+content: "Choose your Solana wallet"; /* 👈 your new text */
+visibility: visible;
+  color: #000 !important;
+  font-size: 22px !important;
+  font-weight: 500 !important;
+  letter-spacing: 1px;
+  text-align: center !important;
+  text-transform: none;
+  margin-bottom: -30px !important;
+  margin-top: 0px !important;
+  /* border-bottom: 2px solid #000; */
+  display: inline-block;
+  /* padding-bottom: 6px; */
+}
+
+
+/* Wallet buttons */
+.wallet-adapter-button {
+  background: #00000000 !important;
+  color: #ffffff !important;
+  border-radius: 12px !important;
+  font-weight: 500;
+  border: 2px solid transparent;
+  transition: all 0.2s ease-in-out;
+}
+
+.wallet-adapter-button:hover {
+  background: #645f5f !important;
+  border-radius: 0px !important;
+  border-color: #00000000 !important;
+}
+
+/* Wallet list items */
+.wallet-adapter-modal-list .wallet-adapter-list-item {
+  border: 1px solid #00000000 !important;
+  border-radius: 12px !important;
+  background-color: #c1e219 !important;
+  transition: background-color 0.2s;
+}
+
+.wallet-adapter-modal-list .wallet-adapter-list-item:hover {
+  background-color: #d9dad3 !important;
+}
+
+/* Wallet icon tweaks */
+.wallet-adapter-modal-list .wallet-adapter-list-item-icon {
+  border-radius: 8px;
+  background: none !important;
+}
+
+/* Close button */
+.wallet-adapter-modal-button-close {
+  filter: invert(1) !important;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+}
+.wallet-adapter-modal-button-close:hover {
+  opacity: 1;
+}
